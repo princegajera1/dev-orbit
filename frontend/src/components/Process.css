@@ -1,0 +1,84 @@
+.process-grid {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.process-grid::before {
+  content: '';
+  position: absolute;
+  top: 50px;
+  left: 100px;
+  right: 100px;
+  height: 2px;
+  background: dashed 2px rgba(132, 196, 65, 0.3);
+  z-index: 0;
+}
+
+.process-item {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  width: 200px;
+}
+
+.process-icon-wrap {
+  width: 100px;
+  height: 100px;
+  background: var(--card-bg);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  transition: var(--transition);
+}
+
+.process-item:hover .process-icon-wrap {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--white);
+  transform: translateY(-10px);
+}
+
+.process-icon {
+  color: var(--primary);
+  transition: var(--transition);
+}
+
+.process-item:hover .process-icon {
+  color: var(--white);
+}
+
+.process-step {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 35px;
+  height: 35px;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.process-item h3 {
+  font-size: 20px;
+}
+
+@media (max-width: 992px) {
+  .process-grid {
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+  }
+  
+  .process-grid::before {
+    display: none;
+  }
+}
