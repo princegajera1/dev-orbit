@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const nodemailer = require('nodemailer');
+require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -8,15 +9,14 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// Set up Nodemailer transporter (User must provide real credentials here for it to actually send)
+// Set up Nodemailer transporter using environment variables
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'princegajera944@gmail.com',
-    pass: 'YOUR_APP_PASSWORD_HERE' // Remember to replace this with an actual Google App Password
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
   }
 });
-app.use(express.json());
 
 app.post('/api/contact', async (req, res) => {
   const { name, email, phone, message } = req.body;
@@ -24,15 +24,14 @@ app.post('/api/contact', async (req, res) => {
 
   const mailOptions = {
     from: email,
-    to: 'princegajera944@gmail.com',
+    to: process.env.EMAIL_USER, // Send email to yourself
     subject: `New Contact Request from ${name}`,
     text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`
   };
 
   try {
-    // Uncomment this line when using a real App Password
-    // await transporter.sendMail(mailOptions);
-    console.log('Simulated email sent successfully!');
+    await transporter.sendMail(mailOptions);
+    console.log('Email sent successfully!');
     res.status(200).json({ success: true, message: 'Message received successfully!' });
   } catch (error) {
     console.error('Error sending email:', error);
