@@ -15,18 +15,18 @@ const Contact = () => {
     setStatus('sending');
     
     try {
-      const res = await fetch('https://formsubmit.co/ajax/princegajera944@gmail.com', {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${API_URL}/api/contact`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          Name: formData.name,
-          Email: formData.email,
-          Phone: formData.phone,
-          Message: formData.message,
-          _subject: `New Dev Orbit Contact Request from ${formData.name}`
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message
         }),
       });
       
@@ -94,7 +94,7 @@ const Contact = () => {
                 {status === 'sending' ? 'Sending...' : <><Send size={18} /> Send Message</>}
               </button>
               {status === 'success' && <p className="status-msg success">Message sent successfully!</p>}
-              {status === 'error' && <p className="status-msg error">Error sending message. (Did you activate the form in your email?)</p>}
+              {status === 'error' && <p className="status-msg error">Error sending message. Please try again later.</p>}
             </form>
           </div>
         </div>

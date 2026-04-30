@@ -12,16 +12,15 @@ const Footer = () => {
     e.preventDefault();
     setStatus('sending');
     try {
-      const res = await fetch('https://formsubmit.co/ajax/princegajera944@gmail.com', {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${API_URL}/api/subscribe`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          email: email,
-          _subject: "New Newsletter Subscriber!",
-          _autoresponse: "Hello! Welcome to Dev Orbit. Thank you for subscribing to our newsletter! We will keep you updated with the latest news, updates, and tech insights. Have a great day!"
+          email: email
         })
       });
       const result = await res.json();
